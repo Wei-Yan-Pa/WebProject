@@ -1,0 +1,47 @@
+
+    <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>じゃんけんBot テスト</title>
+        <style>
+          body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+          button { font-size: 24px; padding: 20px 40px; margin: 10px; cursor: pointer; }
+          #result { margin-top: 30px; padding: 20px; background: #f0f0f0; border-radius: 8px; white-space: pre-wrap; }
+        </style>
+      </head>
+      <body>
+        <h1>🎮 じゃんけんBot テスト</h1>
+        <p>ボタンをクリックしてじゃんけん！</p>
+        <button onclick="play('グー')">✊ グー</button>
+        <button onclick="play('チョキ')">✌️ チョキ</button>
+        <button onclick="play('パー')">✋ パー</button>
+        <button onclick="showRanking()">🏆 ランキング</button>
+        <div id="result"></div>
+        <script>
+          async function play(hand) {
+            const res = await fetch('/janken', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ 
+                text: hand, 
+                userId: 'test-user-1',
+                userName: 'テストユーザー'
+              })
+            });
+            const data = await res.json();
+            document.getElementById('result').textContent = data.text;
+          }
+          
+          async function showRanking() {
+            const res = await fetch('/janken-ranking', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({})
+            });
+            const data = await res.json();
+            document.getElementById('result').textContent = data.text;
+          }
+        </script>
+      </body>
+    </html>
+  
